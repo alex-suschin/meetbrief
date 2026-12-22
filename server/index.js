@@ -36,4 +36,7 @@ app.post('/api/summarize', async (req, res) => {
 });
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 if (process.env.NODE_ENV === 'production') { app.use(express.static(path.join(__dirname, '../dist'))); app.get('*', (_req,res)=>res.sendFile(path.join(__dirname, '../dist/index.html'))); }
-const port = process.env.PORT || 3001; app.listen(port, () => console.log(`Meetbrief API listening on ${port}`));
+if (!process.env.VERCEL) {
+  const port = process.env.PORT || 3001;
+  app.listen(port, () => console.log(`Meetbrief API listening on ${port}`));
+}
